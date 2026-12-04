@@ -1,0 +1,37 @@
+# SAMPLE /etc/default/grub — "BEFORE" version
+# ---------------------------------------------------------------------------
+# THIS IS A COPY FOR PRACTICE ONLY. It is NOT the live file on this machine.
+# The real file lives at /etc/default/grub on an Ubuntu/Debian system.
+# boot_toolkit.sh reads this copy, applies your changes, and writes the
+# result to configs/grub.custom. Nothing here is installed system-wide.
+# To apply for real, copy grub.custom to /etc/default/grub inside a
+# VirtualBox VM, then run:  sudo update-grub
+# (or: sudo grub-mkconfig -o /boot/grub/grub.cfg)
+# ---------------------------------------------------------------------------
+
+# GRUB_DEFAULT: which menu entry boots by default.
+# 0 = first entry (newest kernel). "saved" = last entry you chose.
+GRUB_DEFAULT=0
+
+# GRUB_TIMEOUT_STYLE: hidden = no menu shown unless you hold Shift/Esc.
+# menu = always show the menu. countdown = show a countdown.
+GRUB_TIMEOUT_STYLE=hidden
+
+# GRUB_TIMEOUT: seconds the menu waits before booting the default entry.
+# 0 boots immediately (bad for troubleshooting — you cannot interrupt it).
+GRUB_TIMEOUT=0
+
+# GRUB_DISTRIBUTOR: name shown in the menu (Ubuntu, Debian, ...).
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+
+# GRUB_CMDLINE_LINUX_DEFAULT: kernel parameters for a NORMAL boot.
+# quiet = hide most kernel messages. splash = show the boot splash screen.
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+
+# GRUB_CMDLINE_LINUX: kernel parameters for EVERY boot, including recovery.
+# Empty here means "add nothing extra".
+GRUB_CMDLINE_LINUX=""
+
+# GRUB_DISABLE_OS_PROBER: true = do not look for other operating systems
+# (Windows, another Linux) when building the menu. false = detect them.
+GRUB_DISABLE_OS_PROBER=false

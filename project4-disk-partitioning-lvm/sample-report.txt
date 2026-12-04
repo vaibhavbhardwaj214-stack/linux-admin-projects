@@ -1,0 +1,43 @@
+Disk Partitioning & LVM — Status Report
+Generated: Fri Dec  4 15:25:21 UTC 2026
+Author: Vaibhav Bharadwaj (Group G10)
+Course: L&T EduTech Linux Administration, Module-10 Shell Scripting
+LVM mode on this machine: plan
+
+== fdisk -l ==
+Disk /home/hatch/workspace/linux-projects/project4-disk-partitioning-lvm/lvm-demo/disk1.img: 556 MiB, 583008256 bytes, 1138688 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x4c564d21
+
+Device                                                                                  Boot  Start     End Sectors  Size Id Type
+/home/hatch/workspace/linux-projects/project4-disk-partitioning-lvm/lvm-demo/disk1.img1        2048  206847  204800  100M 83 Linux
+/home/hatch/workspace/linux-projects/project4-disk-partitioning-lvm/lvm-demo/disk1.img2      206848 1136639  929792  454M 8e Linux LVM
+
+== pvs / vgs / lvs ==
+
+== df -h ==
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.5G  560M  6.8G   8% /
+tmpfs           512M   15M  498M   3% /tmp
+tmpfs           4.0M     0  4.0M   0% /sys
+tmpfs           4.0M     0  4.0M   0% /dev
+tmpfs           794M     0  794M   0% /dev/shm
+tmpfs           1.6G   44K  1.6G   1% /run
+tmpfs           1.6G  9.5M  1.6G   1% /run/hatch/auth
+/dev/mapper/rv  150G  7.8G  142G   6% /run/hatch/resume
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vdc1       4.4G  4.4G     0 100% /etc/hosts
+/dev/mapper/rv  150G  7.8G  142G   6% /home/hatch
+overlay         1.6G  9.5M  1.6G   1% /opt/hatch/connectors
+overlay         1.6G  9.5M  1.6G   1% /opt/hatch/bin
+tmpfs           2.0G     0  2.0G   0% /var/tmp
+
+LVM STATE (SIMULATED — PLAN ONLY, no LV is active on this machine)
+PV : /dev/loop0p2  (type 8e partition, 512M image)
+VG : vg_demo
+LV : /dev/vg_demo/lv_data  size 200M  fs ext4  mount /mnt/lv_data
+STATUS: PLAN_ONLY — run lvm_plan.sh on the VM to activate this layout.
+Extended (planned): LV lv_data 200M -> 300M

@@ -1,0 +1,4 @@
+username,uid,gid,home,shell,groups,account_status,password_expires
+root,0,0,/root,/bin/bash,root,L,never
+nobody,65534,65534,/nonexistent,/usr/sbin/nologin,nogroup,L,never
+sampleuser,1000,1001,/home/sampleuser,/bin/bash,sampleuser;demogrp,L,Mar03,2027

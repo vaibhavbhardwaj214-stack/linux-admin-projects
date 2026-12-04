@@ -1,0 +1,14 @@
+# Automated Backup System — cron schedule (Project 3, Group G10)
+# Generated 2026-12-04 15:23:10 by install_cron.sh v1.0.0
+# Source: /tmp/tmp.JIqEQ2dhjB/src
+# Destination: /tmp/tmp.JIqEQ2dhjB/dest
+# Edit this file, then run ./install_cron.sh --install
+#
+# Daily incremental backup — 02:00 every day
+0 2 * * * /home/hatch/workspace/linux-projects/project3-backup-restore-cron/backup.sh --incremental --source "/tmp/tmp.JIqEQ2dhjB/src" --dest "/tmp/tmp.JIqEQ2dhjB/dest" --compress gzip >> "/home/hatch/workspace/linux-projects/project3-backup-restore-cron/logs/cron.log" 2>&1 # linux-backup-project (Project 3, Group G10)
+# Weekly full backup — 03:00 every Sunday
+0 3 * * 0 /home/hatch/workspace/linux-projects/project3-backup-restore-cron/backup.sh --full --source "/tmp/tmp.JIqEQ2dhjB/src" --dest "/tmp/tmp.JIqEQ2dhjB/dest" --compress gzip >> "/home/hatch/workspace/linux-projects/project3-backup-restore-cron/logs/cron.log" 2>&1 # linux-backup-project (Project 3, Group G10)
+# Monthly full backup — 04:00 on the 1st of the month
+0 4 1 * * /home/hatch/workspace/linux-projects/project3-backup-restore-cron/backup.sh --full --source "/tmp/tmp.JIqEQ2dhjB/src" --dest "/tmp/tmp.JIqEQ2dhjB/dest" --compress gzip >> "/home/hatch/workspace/linux-projects/project3-backup-restore-cron/logs/cron.log" 2>&1 # linux-backup-project (Project 3, Group G10)
+# Weekly prune — 04:30 every Sunday (delete backups older than 30 days)
+30 4 * * 0 /home/hatch/workspace/linux-projects/project3-backup-restore-cron/backup.sh --prune --dest "/tmp/tmp.JIqEQ2dhjB/dest" --retain 30 >> "/home/hatch/workspace/linux-projects/project3-backup-restore-cron/logs/cron.log" 2>&1 # linux-backup-project (Project 3, Group G10)

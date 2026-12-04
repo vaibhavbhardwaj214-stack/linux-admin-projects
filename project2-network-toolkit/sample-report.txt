@@ -1,0 +1,27 @@
+Network Diagnostics Report — net_toolkit v1.0.0
+Generated : 2026-12-03 16:02:37 UTC
+Host      : htch-runtime
+Target    : google.com
+Log file  : ./logs/net_toolkit_2026-12-03.log
+============================================================
+Check,Verdict,Detail
+"IP address assigned","PASS","1 interface(s) UP with an IPv4 address."
+"Default gateway present","PASS","Default route via 198.19.0.1 (default via 198.19.0.1 dev host0 )."
+"Gateway reachable","PASS","Gateway 198.19.0.1 responded."
+"Ping gateway (198.19.0.1)","WARN","ping is not permitted here (ping blocked: no permission to open a raw socket in this environment); TCP to the gateway succeeded, so the local link is up."
+"Ping external IP (8.8.8.8)","WARN","ping is not permitted here; TCP connection to 8.8.8.8:53 succeeded, so the internet is reachable."
+"Ping domain (google.com)","WARN","ping is not permitted here; TCP to google.com:443 succeeded, so the name resolved and the host is reachable."
+"Traceroute to google.com","SKIP","Neither traceroute nor mtr is installed, so the route cannot be traced."
+"DNS resolver configured","PASS","System resolver: 198.19.0.1."
+"nslookup google.com","PASS","System resolver answered for google.com."
+"dig google.com (system resolver)","PASS","google.com resolves to 198.18.159.51."
+"dig @8.8.8.8 google.com","WARN","Public resolver 8.8.8.8 gave no answer, but the system resolver works — DNS is fine; direct queries to outside resolvers are blocked here."
+"Listening ports listed (ss)","PASS","ss shows 0 listening TCP port(s) and 0 UDP port(s)."
+"Services listening","WARN","No TCP service is listening on this machine (normal for a plain workstation, but a server should listen on its service port)."
+"Port open: localhost:22 (SSH)","WARN","Nothing is listening on 127.0.0.1:22 (connection refused or timed out)."
+"Port open: localhost:80 (HTTP)","WARN","Nothing is listening on 127.0.0.1:80 (connection refused or timed out)."
+"Port open: localhost:443 (HTTPS)","WARN","Nothing is listening on 127.0.0.1:443 (connection refused or timed out)."
+"Firewall (iptables) rules","WARN","iptables exists but cannot be read here (needs root / kernel permission): iptables: Failed to initialize nft: Operation not permitted."
+============================================================
+Summary: PASS=7 FAIL=0 WARN=9 SKIP=1
+Exit code meaning: 0 = all checks passed, 1 = failures found.

@@ -1,0 +1,101 @@
+Linux Boot Process & System Logging — Full Toolkit Report
+Project 5, Group G10 — Vaibhav Bharadwaj
+Generated: 2026-12-04 15:24:19
+SAFETY: all work on COPY files; no host boot config was changed.
+
+== 1. GRUB config validation ==
+[INFO] Validating GRUB config: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/grub.sample
+[WARN] GRUB_TIMEOUT=0: the menu never shows, so you cannot interrupt a bad boot
+[PASS] GRUB config is VALID: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/grub.sample (1 warning(s))
+[INFO] Validating GRUB config: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/grub.custom
+[PASS] GRUB config is VALID: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/grub.custom (0 warning(s))
+
+== 2. Sample boot-failure diagnoses ==
+--- 01-kernel-panic-root-not-found.log ---
+
+============================================================
+Boot-failure diagnosis: /home/hatch/workspace/linux-projects/project5-boot-and-logging/sample-boot-failures/01-kernel-panic-root-not-found.log
+============================================================
+------------------------------------------------------------
+DIAGNOSIS 1: Kernel panic — root filesystem not found
+  Likely cause   : The kernel cannot find the root filesystem: wrong root= parameter, a missing/corrupt initramfs, or the disk was not detected.
+  GRUB recovery  : At the GRUB menu press 'e', check the linux line (root=UUID=...), try root=/dev/sda2 instead of the UUID, or boot the previous kernel from 'Advanced options'. Remove any bad parameter you added last time.
+  Permanent fix  : Boot a live USB, run blkid to get the real UUID, fix root= in /etc/default/grub, rebuild the initramfs (sudo update-initramfs -u) and run sudo update-grub.
+------------------------------------------------------------
+Diagnoses made: 1
+NOTE: this is a SIMULATED diagnosis from a sample log. No boot was
+changed. Apply the recovery steps in a VM, never on a live system
+you cannot afford to lose.
+
+--- 02-graphics-black-screen.log ---
+
+============================================================
+Boot-failure diagnosis: /home/hatch/workspace/linux-projects/project5-boot-and-logging/sample-boot-failures/02-graphics-black-screen.log
+============================================================
+------------------------------------------------------------
+DIAGNOSIS 1: Black screen — graphics driver fails, display manager cannot start
+  Likely cause   : The graphics driver (nouveau / NVIDIA) fails to load, so the display manager (gdm) has no screen to use and restarts until it gives up.
+  GRUB recovery  : At the GRUB menu press 'e', find the linux line and add nomodeset (and delete quiet splash so you can see the messages), then press Ctrl+X to boot with a basic display driver.
+  Permanent fix  : Make it permanent: add nomodeset to GRUB_CMDLINE_LINUX_DEFAULT in /etc/default/grub and run sudo update-grub; then install the correct proprietary driver (or update the kernel) in the VM.
+------------------------------------------------------------
+Diagnoses made: 1
+NOTE: this is a SIMULATED diagnosis from a sample log. No boot was
+changed. Apply the recovery steps in a VM, never on a live system
+you cannot afford to lose.
+
+--- 03-filesystem-emergency-mode.log ---
+
+============================================================
+Boot-failure diagnosis: /home/hatch/workspace/linux-projects/project5-boot-and-logging/sample-boot-failures/03-filesystem-emergency-mode.log
+============================================================
+------------------------------------------------------------
+DIAGNOSIS 1: Filesystem fails to mount — system drops to emergency mode
+  Likely cause   : A filesystem listed in /etc/fstab cannot be mounted (corrupt superblock, or a disk/UUID that no longer exists), so systemd stops the boot.
+  GRUB recovery  : At the GRUB menu press 'e' and add systemd.unit=emergency.target (or use the emergency shell offered), log in as root, then run fsck on the bad partition.
+  Permanent fix  : Run sudo fsck -y /dev/sda3 (the real device from the log), or comment out / fix the bad line in /etc/fstab, then sudo systemctl default to continue booting.
+------------------------------------------------------------
+Diagnoses made: 1
+NOTE: this is a SIMULATED diagnosis from a sample log. No boot was
+changed. Apply the recovery steps in a VM, never on a live system
+you cannot afford to lose.
+
+--- 04-grub-rescue-unknown-filesystem.log ---
+
+============================================================
+Boot-failure diagnosis: /home/hatch/workspace/linux-projects/project5-boot-and-logging/sample-boot-failures/04-grub-rescue-unknown-filesystem.log
+============================================================
+------------------------------------------------------------
+DIAGNOSIS 1: GRUB rescue — unknown filesystem / GRUB cannot find its files
+  Likely cause   : GRUB cannot read the partition it was told to use: the partition was resized/deleted, or grub.cfg / the boot partition is damaged.
+  GRUB recovery  : At the grub rescue> prompt: ls to list disks, set root=(hd0,msdos2) and prefix=(hd0,msdos2)/boot/grub for the partition that contains /boot/grub, then insmod normal and normal to reach the menu.
+  Permanent fix  : Boot a live USB, mount the root partition, reinstall GRUB (sudo grub-install /dev/sda) and rebuild the config (sudo update-grub).
+------------------------------------------------------------
+Diagnoses made: 1
+NOTE: this is a SIMULATED diagnosis from a sample log. No boot was
+changed. Apply the recovery steps in a VM, never on a live system
+you cannot afford to lose.
+
+== 3. Logging config validation ==
+
+============================================================
+Validating logging configs (copies only — nothing installed)
+============================================================
+[INFO] Validating journald snippet: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/journald.conf
+[PASS] journald snippet is VALID
+[INFO] Validating rsyslog snippet: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/rsyslog-boot.conf
+[WARN] rsyslogd -N1 cannot open files outside /etc on this machine (sandbox restriction); tool check skipped, manual check stands
+[PASS] rsyslog snippet is VALID
+[INFO] Validating logrotate snippet: /home/hatch/workspace/linux-projects/project5-boot-and-logging/configs/logrotate-boot
+[WARN] logrotate is not installed on this machine — only the manual check ran
+[PASS] logrotate snippet is VALID
+
+[PASS] All 3 logging configs are VALID
+
+== 4. Boot history (read-only) ==
+
+============================================================
+Recorded boots (read-only)
+============================================================
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 d6fea8d050144ea08d4ff385ca115223 Fri 2026-12-04 13:47:37 UTC Fri 2026-12-04 15:24:19 UTC
+[PASS] Boot history listed above (newest last). Each boot ID can be inspected with: journalctl -b <ID> -p err

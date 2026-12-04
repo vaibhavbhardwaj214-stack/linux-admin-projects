@@ -1,0 +1,23 @@
+BACKUP REPORT — 2026-12-04 15:21:25
+Source:      /tmp/p3sample/data
+Destination: /tmp/p3sample/backups
+Method:      tar | Compression: gzip | Retention: 30 day(s)
+Snapshot:    present
+
+Backups:
+total 12K
+-rw-rw---- 1 root root 236 Dec  4 15:21 backup-full-20261204-152125.tar.gz
+-rw-rw---- 1 root root 332 Dec  4 15:21 backup-full-20261204-152125.tar.gz.sha256
+-rw-rw---- 1 root root 147 Dec  4 15:21 backup.snar
+
+Last 10 log lines:
+[2026-12-04 15:21:13] [INFO] Full backup: removing old snapshot file so tar starts fresh.
+[2026-12-04 15:21:13] [INFO] [DRY-RUN] Would run: tar -c --listed-incremental=/tmp/p3demo/backups/backup.snar -z -f /tmp/p3demo/backups/backup-full-20261204-152113.tar.gz -C /tmp/p3restored mydata
+[2026-12-04 15:21:13] [INFO] [DRY-RUN] Would create: /tmp/p3demo/backups/backup-full-20261204-152113.tar.gz (nothing written)
+[2026-12-04 15:21:25] [INFO] Starting full backup: /tmp/p3sample/data -> /tmp/p3sample/backups/backup-full-20261204-152125.tar.gz
+[2026-12-04 15:21:25] [INFO] Compression: gzip | Method: tar | Snapshot: /tmp/p3sample/backups/backup.snar
+[2026-12-04 15:21:25] [INFO] full backup finished in 0s — /tmp/p3sample/backups/backup-full-20261204-152125.tar.gz (4.0K)
+[2026-12-04 15:21:25] [INFO] Manifest written: /tmp/p3sample/backups/backup-full-20261204-152125.tar.gz.sha256
+[2026-12-04 15:21:25] [INFO] Verified OK: /tmp/p3sample/backups/backup-full-20261204-152125.tar.gz
+[2026-12-04 15:21:25] [INFO] Backup verified and ready: /tmp/p3sample/backups/backup-full-20261204-152125.tar.gz
+[2026-12-04 15:21:25] [INFO] No e-mail address configured (BACKUP_EMAIL) — notification skipped.

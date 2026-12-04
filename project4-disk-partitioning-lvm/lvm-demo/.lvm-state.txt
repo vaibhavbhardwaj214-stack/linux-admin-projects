@@ -1,0 +1,6 @@
+LVM STATE (SIMULATED — PLAN ONLY, no LV is active on this machine)
+PV : /dev/loop0p2  (type 8e partition, 512M image)
+VG : vg_demo
+LV : /dev/vg_demo/lv_data  size 200M  fs ext4  mount /mnt/lv_data
+STATUS: PLAN_ONLY — run lvm_plan.sh on the VM to activate this layout.
+Extended (planned): LV lv_data 200M -> 300M

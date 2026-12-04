@@ -1,0 +1,40 @@
+# logrotate configuration snippet — SAMPLE ONLY, not installed
+# ---------------------------------------------------------------------------
+# Real location on a Linux system: /etc/logrotate.d/boot-project
+# This file is a COPY for study and validation by boot_toolkit.sh.
+# To apply for real in a VM: copy it into place, then test with
+#   sudo logrotate -d /etc/logrotate.d/boot-project   (debug, changes nothing)
+#   sudo logrotate -f /etc/logrotate.d/boot-project   (force one rotation)
+# Never install it on this host machine for this project.
+# ---------------------------------------------------------------------------
+# What logrotate does, in one line: when a log file gets too big or too
+# old, it renames it (boot.log -> boot.log.1), compresses the old one,
+# and starts a fresh empty log — so logs never fill the disk.
+
+/var/log/boot.log /var/log/boot-kernel.log /var/log/boot-errors.log {
+    # Rotate once a week, even if the file is still small.
+    weekly
+
+    # Keep 4 old (rotated) copies, then delete the oldest.
+    rotate 4
+
+    # Compress old copies with gzip to save disk space.
+    compress
+
+    # Do not fail if one of the log files does not exist yet.
+    missingok
+
+    # Do not rotate an empty log file.
+    notifempty
+
+    # Create a new empty log file after rotating, owned by root.
+    # (rsyslog runs as root, so it can keep writing to the new file.)
+    create 0640 root adm
+
+    # After rotating, tell rsyslog to close and reopen its log files,
+    # otherwise it keeps writing to the renamed (old) file.
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl reload rsyslog > /dev/null 2>&1 || true
+    endscript
+}
